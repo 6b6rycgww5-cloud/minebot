@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "minebot",
+	"version": "${version}",
+	"name": "MineBot Panel",
+	"description": "Ingame-Panel (Taste M) zum automatischen Abbauen von Materialien in Farmwelt und Nether – steuert Baritone.",
+	"authors": ["Du"],
+	"license": "MIT",
+	"icon": "assets/minebot/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["de.minebot.MineBotClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"baritone-meteor": "*"
+	}
+}
