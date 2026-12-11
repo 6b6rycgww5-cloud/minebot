@@ -104,7 +104,7 @@ public class MinePanelScreen extends Screen {
 
 	private final List<Button> materialButtons = new ArrayList<>();
 	private final List<String> pageNames = new ArrayList<>();
-	private Button statusButton, corner1Btn, corner2Btn, depthBtn, plotBtn;
+	private Button statusButton, corner1Btn, corner2Btn, depthBtn, plotBtn, legitBtn;
 
 	public MinePanelScreen() {
 		super(Component.literal("MineBot"));
@@ -196,8 +196,12 @@ public class MinePanelScreen extends Screen {
 			page = (page + 1) % pageCount();
 			this.minecraft.gui.setScreen(new MinePanelScreen()); // Panel mit neuer Seite neu aufbauen
 		}).pos(left, y).size(bw * 2 + gap, bh).build());
+		legitBtn = addRenderableWidget(Button.builder(Component.literal(""), btn -> {
+			MineBotClient.legit = !MineBotClient.legit;
+			refreshLabels();
+		}).pos(left + 2 * (bw + gap), y).size(bw, bh).build());
 		addRenderableWidget(Button.builder(Component.literal("Schließen"), btn -> this.onClose())
-				.pos(left + 2 * (bw + gap), y).size(bw * 2 + gap, bh).build());
+				.pos(left + 3 * (bw + gap), y).size(bw, bh).build());
 
 		refreshLabels();
 	}
@@ -219,6 +223,7 @@ public class MinePanelScreen extends Screen {
 		int d = MineBotClient.DEPTHS[MineBotClient.depthIndex];
 		depthBtn.setMessage(Component.literal("Tiefe: " + (d == 0 ? "ganz" : d)));
 		plotBtn.setMessage(Component.literal(MineBotClient.plotMode ? "§aPlot: AN" : "Plot: AUS"));
+		legitBtn.setMessage(Component.literal(MineBotClient.legit ? "§aLegit: AN" : "Legit: AUS"));
 
 		String status;
 		if (!BaritoneBridge.isAvailable()) {
@@ -231,7 +236,7 @@ public class MinePanelScreen extends Screen {
 					? "§bPlot-Modus – bleibt in deinem Plot"
 					: "§ePlot-Modus: erst beide Ecken setzen";
 		} else {
-			status = "Bereit – Material wählen und Start drücken";
+			status = "Bereit – wählen, dann Start";
 		}
 		statusButton.setMessage(Component.literal(status));
 	}

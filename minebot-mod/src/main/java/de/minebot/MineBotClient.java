@@ -33,6 +33,7 @@ public class MineBotClient implements ClientModInitializer {
 	public static int[] corner1 = null;
 	public static int[] corner2 = null;
 	public static boolean plotMode = false;
+	public static boolean legit = false;
 	public static final int[] DEPTHS = {5, 10, 20, 40, 0}; // 0 = bis ganz unten
 	public static int depthIndex = 1;
 	private static int[] activeBox = null; // minX, minY, minZ, maxX, maxY, maxZ
@@ -114,6 +115,9 @@ public class MineBotClient implements ClientModInitializer {
 			return;
 		}
 		BaritoneBridge.execute("set allowParkour false");
+		// Legit: nur Blöcke abbauen, die an Luft grenzen (also sichtbar sind) – kein Durch-Wände-Sehen
+		BaritoneBridge.execute("set allowOnlyExposedOres " + legit);
+		BaritoneBridge.execute("set allowOnlyExposedOresDistance 1");
 
 		if (plotMode) {
 			startPlot(label, blocks);
