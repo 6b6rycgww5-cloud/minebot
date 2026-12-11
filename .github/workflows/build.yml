@@ -1,0 +1,42 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  minebot:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: minebot-mod
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: chmod +x ./gradlew
+      - run: ./gradlew build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: minebot-panel
+          path: minebot-mod/build/libs/minebot-panel-*.jar
+
+  baritone:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: dekrom/baritone
+          ref: '26.3'
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'zulu'
+      - run: chmod +x ./gradlew
+      - run: >
+          ./gradlew build
+          -Porg.gradle.java.installations.auto-detect=false
+          "-Porg.gradle.java.installations.paths=$JAVA_HOME"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: baritone-26.3
+          path: dist/*.jar
